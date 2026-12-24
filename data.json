@@ -783,12 +783,13 @@
       "image": "https://cdn.imgchest.com/files/53c14219656f.png",
       "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=499",
       "residents": [
+        "Tristian S. Kennedy",
         "Kirael Beramin",
         "Kieran De Valier"
       ],
-      "count": 2,
-      "rawResidents": "1. Kirael Beramin\n2. Kieran De Valier",
-      "updatedAt": "2026-12-24T13:40:17.434Z"
+      "count": 3,
+      "rawResidents": "1. Tristian S. Kennedy\n2. Kirael Beramin\n3. Kieran De Valier",
+      "updatedAt": "2026-12-24T13:54:33.131Z"
     },
     {
       "name": "บ้านเลขที่ 15 เมเปิลโร้ด",
@@ -882,8 +883,16 @@
       "updatedAt": null
     }
   ],
-  "lastUpdated": "2026-12-24T13:53:49.062Z",
+  "lastUpdated": "2026-12-24T13:54:33.131Z",
   "activityLog": [
+    {
+      "id": "89889d68-5344-41f6-b8fb-7c960adca1c5",
+      "action": "edit",
+      "category": "houses",
+      "label": "บ้านเลขที่ 14 เมเปิลโร้ด",
+      "changes": "รายชื่อผู้พักอาศัย (หนึ่งชื่อต่อบรรทัด), จำนวนผู้พักอาศัย",
+      "at": "2026-12-24T13:54:33.131Z"
+    },
     {
       "id": "0950de7b-9ff2-4d8b-b725-ead1bc81b2c1",
       "action": "add",
