@@ -774,6 +774,21 @@
       "count": 3,
       "rawResidents": "1. Quorlan Sam\n2. Jenesis Kim\n3. Leigh H. Saunderson",
       "updatedAt": "2026-11-12T15:00:36.067Z"
+    },
+    {
+      "name": "บ้านเลขที่ 14 เมเปิลโร้ด",
+      "road": "maple",
+      "number": "14",
+      "owner": "Tristian S. Kennedy",
+      "image": "https://cdn.imgchest.com/files/53c14219656f.png",
+      "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=499",
+      "residents": [
+        "Kirael Beramin",
+        "Kieran De Valier"
+      ],
+      "count": 2,
+      "rawResidents": "1. Kirael Beramin\n2. Kieran De Valier",
+      "updatedAt": "2026-12-24T13:40:17.434Z"
     }
   ],
   "lands": [
@@ -852,5 +867,5 @@
       "updatedAt": null
     }
   ],
-  "lastUpdated": "2026-11-12T15:00:36.067Z"
+  "lastUpdated": "2026-12-24T13:40:17.434Z"
 }
