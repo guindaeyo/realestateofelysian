@@ -805,6 +805,21 @@
       "count": 2,
       "rawResidents": "1. Nyx De Lacroix\n2. Wren Marlow",
       "updatedAt": "2026-12-24T13:53:49.062Z"
+    },
+    {
+      "name": "บ้านเลขที่ 8 บลอสซัมโร้ด",
+      "road": "blossom",
+      "number": "8",
+      "owner": "Dynadin V. Blanchette",
+      "image": "",
+      "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=507",
+      "residents": [
+        "Dynadin V. Blanchette",
+        "Vanessa Z. Velaqueous"
+      ],
+      "count": 4,
+      "rawResidents": "1. Dynadin V. Blanchette\n2. Vanessa Z. Velaqueous",
+      "updatedAt": "2026-12-24T13:58:16.940Z"
     }
   ],
   "lands": [
@@ -883,8 +898,16 @@
       "updatedAt": null
     }
   ],
-  "lastUpdated": "2026-12-24T13:54:33.131Z",
+  "lastUpdated": "2026-12-24T13:58:16.940Z",
   "activityLog": [
+    {
+      "id": "c226bf5b-f3fd-47e3-9b21-d17f978355ac",
+      "action": "add",
+      "category": "houses",
+      "label": "บ้านเลขที่ 8 บลอสซัมโร้ด",
+      "changes": "เพิ่มข้อมูลใหม่",
+      "at": "2026-12-24T13:58:16.940Z"
+    },
     {
       "id": "89889d68-5344-41f6-b8fb-7c960adca1c5",
       "action": "edit",
