@@ -896,10 +896,26 @@
       "url": "https://roleplayth.com/showthread.php?tid=6022&pid=932530#pid932530",
       "status": "ผ่าน",
       "updatedAt": null
+    },
+    {
+      "house": "บ้านเลขที่ 10 เมเปิลโร้ด",
+      "applicant": "Delphinus M. Quartier",
+      "level": "ขั้นที่ 1 จำนวน 1 กระทู้",
+      "status": "ผ่าน",
+      "url": "https://roleplayth.com/forumdisplay.php?fid=456",
+      "updatedAt": "2026-12-24T14:10:58.155Z"
     }
   ],
-  "lastUpdated": "2026-12-24T13:58:16.940Z",
+  "lastUpdated": "2026-12-24T14:10:58.155Z",
   "activityLog": [
+    {
+      "id": "2693a9ad-e02b-465f-835a-37fb6e7e7bfe",
+      "action": "add",
+      "category": "unlocks",
+      "label": "บ้านเลขที่ 10 เมเปิลโร้ด",
+      "changes": "เพิ่มข้อมูลใหม่",
+      "at": "2026-12-24T14:10:58.155Z"
+    },
     {
       "id": "c226bf5b-f3fd-47e3-9b21-d17f978355ac",
       "action": "add",
