@@ -419,13 +419,13 @@
       "residents": [
         "Ralph E. Aquaborne",
         "Clint Osborn",
-        "Levy F. Desrosiers",
+        "Cartier De Pelissier",
         "Lucine F. Varner",
         "Ravenna Roscente"
       ],
-      "rawResidents": "1. Ralph E. Aquaborne\n2. Clint Osborn\n3. Levy F. Desrosiers\n4. Lucine F. Varner\n5. Ravenna Roscente",
+      "rawResidents": "1. Ralph E. Aquaborne\n2. Clint Osborn\n3. Cartier De Pelissier\n4. Lucine F. Varner\n5. Ravenna Roscente",
       "number": "4",
-      "updatedAt": "2026-11-04T20:09:01.852Z",
+      "updatedAt": "2026-12-24T14:17:40.026Z",
       "image": "https://iili.io/CP7n8N9.png",
       "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=413"
     },
@@ -906,8 +906,16 @@
       "updatedAt": "2026-12-24T14:10:58.155Z"
     }
   ],
-  "lastUpdated": "2026-12-24T14:10:58.155Z",
+  "lastUpdated": "2026-12-24T14:17:40.026Z",
   "activityLog": [
+    {
+      "id": "14e2ccb3-b6dd-40a0-bdb9-fcfc47a4f803",
+      "action": "edit",
+      "category": "houses",
+      "label": "บ้านเลขที่ 4 พัมป์กินส์โร้ดทาวน์เฮาส์",
+      "changes": "รายชื่อผู้พักอาศัย (หนึ่งชื่อต่อบรรทัด)",
+      "at": "2026-12-24T14:17:40.026Z"
+    },
     {
       "id": "2693a9ad-e02b-465f-835a-37fb6e7e7bfe",
       "action": "add",
