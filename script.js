@@ -24,7 +24,7 @@ async function checkForNewData(){
     DATA=fresh;baselineData=signature;lastDataSignature=signature;
     const modalWasOpen=!$('#detailModal').hidden;const selected=activeRecord;
     refreshSite();
-    if(adminUnlocked)renderAdminRecords();
+    if(adminUnlocked){renderAdminRecords();renderStaffActivity();}
     if(modalWasOpen&&selected){const list=DATA[selected.kind==='house'?'houses':'lands'];const i=list.findIndex(x=>x.name===selected.name);if(i>=0)openModal(selected.kind,i,true);else closeModal();}
    }
   }
@@ -127,6 +127,33 @@ const ADMIN_FIELDS={
  roads:[['id','รหัสย่าน (อังกฤษ ห้ามซ้ำ)'],['name','ชื่อย่าน'],['en','ชื่อภาษาอังกฤษ'],['key','ชื่อย่อ'],['type','ประเภทบ้าน'],['price','ราคา','number'],['capacity','จำนวนคนสูงสุด','number'],['threads','จำนวนกระทู้สูงสุด','number'],['image','URL รูปภาพ'],['description','คำอธิบาย','multiline'],['rooms','รายละเอียดห้อง (หนึ่งบรรทัดต่อรายการ)','lines'],['note','หมายเหตุ','multiline']]
 };
 let adminUnlocked=false,adminNew=false,adminDirty=false,adminIndex=0;
+
+// Staff-only audit trail. Stored as part of data.json after successful publication.
+// New draft changes are visible locally but do not become public until GitHub accepts them.
+const ACTIVITY_LIMIT=100;
+const CATEGORY_LABELS={houses:'ทะเบียนบ้าน',lands:'โฉนดต่างเมือง',unlocks:'คำร้องปลดล็อก',roads:'ประเภทบ้าน / ย่าน'};
+const ACTION_LABELS={add:'เพิ่มรายการ',edit:'แก้ไขรายการ',delete:'ลบรายการ'};
+const ACTION_ICONS={add:'plus-circle',edit:'pencil-line',delete:'trash-2'};
+const pendingActivityIds=new Set();
+function recordAdminActivity(action,category,label,changes=''){
+ if(!Array.isArray(DATA.activityLog))DATA.activityLog=[];
+ const entry={id:(typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)),action,category,label:String(label||'ไม่ระบุรายการ'),changes:String(changes||''),at:new Date().toISOString()};
+ DATA.activityLog.unshift(entry);
+ DATA.activityLog=DATA.activityLog.slice(0,ACTIVITY_LIMIT);
+ pendingActivityIds.add(entry.id);
+ renderStaffActivity();
+}
+function renderStaffActivity(){
+ const box=$('#staffHistoryList');if(!box)return;
+ const entries=Array.isArray(DATA.activityLog)?DATA.activityLog.slice(0,30):[];
+ if(!entries.length){box.innerHTML='<div class="staff-history-empty"><i data-lucide="clipboard-list"></i><span>ยังไม่มีประวัติการจัดการหลังเปิดใช้ระบบนี้</span></div>';icons();return;}
+ box.innerHTML=entries.map(entry=>{
+  const pending=pendingActivityIds.has(entry.id);
+  const action=['add','edit','delete'].includes(entry.action)?entry.action:'edit';
+  return `<article class="staff-history-item"><div class="staff-history-icon ${action}"><i data-lucide="${ACTION_ICONS[action]}"></i></div><div class="staff-history-info"><div class="staff-history-row"><strong>${escapeHTML(entry.label)}</strong><span class="staff-history-tag ${action}">${ACTION_LABELS[action]}</span>${pending?'<span class="staff-history-draft">ยังไม่เผยแพร่</span>':''}</div><p>${escapeHTML(CATEGORY_LABELS[entry.category]||entry.category||'รายการ')} ${entry.changes?'· '+escapeHTML(entry.changes):''}</p></div><time class="staff-history-time" datetime="${escapeHTML(entry.at)}"><i data-lucide="clock-3"></i> ${timestampText(entry.at)}</time></article>`;
+ }).join('');icons();
+}
+
 function adminMessage(message,kind=''){const el=$('#adminStatus');el.textContent=message;el.className='admin-status '+kind;}
 function setupAdmin(){
  $('#adminLoginForm').addEventListener('submit',async e=>{
@@ -134,7 +161,7 @@ function setupAdmin(){
   const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));
   const digest=Array.from(new Uint8Array(data)).map(c=>c.toString(16).padStart(2,'0')).join('');
   $('#adminPassword').value='';if(digest!==ADMIN_HASH){alert('รหัสผ่านไม่ถูกต้อง');return;}
-  adminUnlocked=true;$('#adminLogin').hidden=true;$('#adminWorkspace').hidden=false;renderAdminRecords();icons();
+  adminUnlocked=true;$('#adminLogin').hidden=true;$('#adminWorkspace').hidden=false;renderAdminRecords();renderStaffActivity();icons();
  });
  $('#adminCategory').addEventListener('change',()=>{adminNew=false;adminIndex=0;renderAdminRecords();});
  $('#adminRecord').addEventListener('change',()=>{adminNew=false;adminIndex=Number($('#adminRecord').value);renderAdminFields();});
@@ -143,7 +170,7 @@ function setupAdmin(){
   const category=$('#adminCategory').value;if(adminNew){adminNew=false;renderAdminFields();return;}
   const obj=DATA[category][adminIndex];if(!obj)return;
   if(!confirm('ยืนยันการลบรายการนี้?\n'+(obj.name||obj.house||'รายการ')) )return;
-  DATA[category].splice(adminIndex,1);adminIndex=0;DATA.lastUpdated=new Date().toISOString();adminDirty=true;renderAdminRecords();refreshSite();adminMessage('ลบจากร่างข้อมูลแล้ว กดบันทึกขึ้น GitHub เพื่อเผยแพร่');
+  recordAdminActivity('delete',category,obj.name||obj.house||'รายการ');DATA[category].splice(adminIndex,1);adminIndex=0;DATA.lastUpdated=new Date().toISOString();adminDirty=true;renderAdminRecords();refreshSite();adminMessage('ลบจากร่างข้อมูลแล้ว กดบันทึกขึ้น GitHub เพื่อเผยแพร่');
  });
  $('#adminEditForm').addEventListener('submit',e=>{e.preventDefault();saveAdminForm();});
  $('#adminExport').addEventListener('click',()=>{
@@ -193,8 +220,12 @@ function saveAdminForm(){
   if(category==='houses')result.rawResidents=result.residents.map((x,i)=>`${i+1}. ${x}`).join('\n');
  }
  if(category==='roads'&&DATA.roads.some((x,i)=>x.id===result.id&&(adminNew||i!==adminIndex))){adminMessage('รหัสย่านซ้ำกับที่มีอยู่','error');return;}
+ const isAdding=adminNew;
+ const changedFields=isAdding?[]:fields.filter(([key])=>JSON.stringify(old[key]??'')!==JSON.stringify(result[key]??'')).map(([,label])=>label);
+ if(!isAdding&&!changedFields.length){adminMessage('ข้อมูลรายการนี้ยังไม่มีการเปลี่ยนแปลง','success');return;}
  result.updatedAt=new Date().toISOString();
- if(adminNew){DATA[category].push(result);adminIndex=DATA[category].length-1;adminNew=false;}else DATA[category][adminIndex]=result;
+ if(isAdding){DATA[category].push(result);adminIndex=DATA[category].length-1;adminNew=false;}else DATA[category][adminIndex]=result;
+ recordAdminActivity(isAdding?'add':'edit',category,result.name||result.house||'รายการ',isAdding?'เพิ่มข้อมูลใหม่':changedFields.slice(0,6).join(', ')+(changedFields.length>6?' และอื่น ๆ':''));
  DATA.lastUpdated=result.updatedAt;adminDirty=true;renderAdminRecords();refreshSite();adminMessage('บันทึกร่างสำเร็จ — กดบันทึกขึ้น GitHub เพื่อให้ข้อมูลแสดงบนเว็บสำหรับทุกคน','success');
 }
 const encodeBase64=str=>btoa(Array.from(new TextEncoder().encode(str),b=>String.fromCharCode(b)).join(''));
@@ -204,7 +235,7 @@ async function githubError(response,step){
  const required=response.headers.get('x-accepted-github-permissions');
  const granted=response.headers.get('x-oauth-scopes');
  let advice='';
- if(response.status===401)advice='Token ไม่ถูกต้องหรือหมดอายุ';
+ if(response.status===401)advice='GitHub ไม่ยอมรับ Token: อาจหมดอายุ ถูกเพิกถอน หรือกรอกผิด ให้ตรวจ Expiration ใน GitHub Settings แล้วสร้าง Token ใหม่หากจำเป็น';
  else if(response.status===403)advice=step.startsWith('เขียน')?'GitHub ไม่อนุญาตให้ Token เขียนไฟล์: ตรวจสอบว่า Token มี Contents: Read and write สำหรับ Repository นี้ และตรวจสอบกฎป้องกันสาขา main':'GitHub ไม่อนุญาตให้ Token อ่านไฟล์: ตรวจสอบ Resource owner และ Selected repositories';
  else if(response.status===404)advice='ไม่พบไฟล์หรือ Repository ที่ Token มีสิทธิ์เข้าถึง ตรวจสอบ guindaeyo/realestateofelysian และ data.json';
  else if(response.status===409)advice='มีการเปลี่ยนแปลงไฟล์พร้อมกัน ให้รีเฟรชและลองใหม่';
@@ -230,6 +261,6 @@ async function publishAdmin(){
   const payload={message:'Update Elysian property records via admin',content:encodeBase64(JSON.stringify(DATA,null,2)+'\n'),sha:existing.sha,branch:ADMIN_CONFIG.branch};
   const sent=await fetch(url,{method:'PUT',headers,body:JSON.stringify(payload)});
   if(!sent.ok)throw await githubError(sent,'เขียนไฟล์ data.json');
-  adminDirty=false;baselineData=JSON.stringify(DATA);lastDataSignature=baselineData;lastExternalCheck=new Date().toISOString();updateTimestampUI();adminMessage('เผยแพร่ขึ้น GitHub สำเร็จ! Vercel จะเริ่ม Deploy ใหม่โดยอัตโนมัติ','success');$('#githubToken').value='';
+  adminDirty=false;pendingActivityIds.clear();renderStaffActivity();baselineData=JSON.stringify(DATA);lastDataSignature=baselineData;lastExternalCheck=new Date().toISOString();updateTimestampUI();adminMessage('เผยแพร่ขึ้น GitHub สำเร็จ! Vercel จะเริ่ม Deploy ใหม่โดยอัตโนมัติ','success');$('#githubToken').value='';
  }catch(e){adminMessage('ไม่สำเร็จ: '+e.message,'error');}finally{button.disabled=false;}
 }
