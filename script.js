@@ -131,6 +131,13 @@ let adminUnlocked=false,adminNew=false,adminDirty=false,adminIndex=0;
 // Staff-only audit trail. Stored as part of data.json after successful publication.
 // New draft changes are visible locally but do not become public until GitHub accepts them.
 const ACTIVITY_LIMIT=100;
+const STAFF_PAGE_SIZE=10;
+let staffPage=1;
+function switchStaffPanel(history){
+ $("#staffManagePanel").hidden=history;$("#staffHistoryPanel").hidden=!history;
+ $("#staffManageTab").setAttribute("aria-pressed",String(!history));$("#staffHistoryTab").setAttribute("aria-pressed",String(history));
+ if(history)renderStaffActivity();
+}
 const CATEGORY_LABELS={houses:'ทะเบียนบ้าน',lands:'โฉนดต่างเมือง',unlocks:'คำร้องปลดล็อก',roads:'ประเภทบ้าน / ย่าน'};
 const ACTION_LABELS={add:'เพิ่มรายการ',edit:'แก้ไขรายการ',delete:'ลบรายการ'};
 const ACTION_ICONS={add:'plus-circle',edit:'pencil-line',delete:'trash-2'};
@@ -140,12 +147,16 @@ function recordAdminActivity(action,category,label,changes=''){
  const entry={id:(typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)),action,category,label:String(label||'ไม่ระบุรายการ'),changes:String(changes||''),at:new Date().toISOString()};
  DATA.activityLog.unshift(entry);
  DATA.activityLog=DATA.activityLog.slice(0,ACTIVITY_LIMIT);
- pendingActivityIds.add(entry.id);
+ pendingActivityIds.add(entry.id);staffPage=1;
  renderStaffActivity();
 }
 function renderStaffActivity(){
  const box=$('#staffHistoryList');if(!box)return;
- const entries=Array.isArray(DATA.activityLog)?DATA.activityLog.slice(0,30):[];
+ const all=Array.isArray(DATA.activityLog)?DATA.activityLog.slice(0,ACTIVITY_LIMIT):[];
+ const pages=Math.max(1,Math.ceil(all.length/STAFF_PAGE_SIZE));staffPage=Math.max(1,Math.min(staffPage,pages));
+ const entries=all.slice((staffPage-1)*STAFF_PAGE_SIZE,staffPage*STAFF_PAGE_SIZE);
+ $("#staffPagination").hidden=!all.length;$("#staffPrev").disabled=staffPage===1;$("#staffNext").disabled=staffPage===pages;
+ $("#staffPageInfo").textContent=`หน้า ${staffPage} / ${pages} · ${all.length} รายการ`;
  if(!entries.length){box.innerHTML='<div class="staff-history-empty"><i data-lucide="clipboard-list"></i><span>ยังไม่มีประวัติการจัดการหลังเปิดใช้ระบบนี้</span></div>';icons();return;}
  box.innerHTML=entries.map(entry=>{
   const pending=pendingActivityIds.has(entry.id);
@@ -156,12 +167,16 @@ function renderStaffActivity(){
 
 function adminMessage(message,kind=''){const el=$('#adminStatus');el.textContent=message;el.className='admin-status '+kind;}
 function setupAdmin(){
+ $("#staffManageTab").addEventListener("click",()=>switchStaffPanel(false));
+ $("#staffHistoryTab").addEventListener("click",()=>switchStaffPanel(true));
+ $("#staffPrev").addEventListener("click",()=>{staffPage--;renderStaffActivity();});
+ $("#staffNext").addEventListener("click",()=>{staffPage++;renderStaffActivity();});
  $('#adminLoginForm').addEventListener('submit',async e=>{
   e.preventDefault();const password=$('#adminPassword').value;
   const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));
   const digest=Array.from(new Uint8Array(data)).map(c=>c.toString(16).padStart(2,'0')).join('');
   $('#adminPassword').value='';if(digest!==ADMIN_HASH){alert('รหัสผ่านไม่ถูกต้อง');return;}
-  adminUnlocked=true;$('#adminLogin').hidden=true;$('#adminWorkspace').hidden=false;renderAdminRecords();renderStaffActivity();icons();
+  staffPage=1;switchStaffPanel(false);adminUnlocked=true;$('#adminLogin').hidden=true;$('#adminWorkspace').hidden=false;renderAdminRecords();renderStaffActivity();icons();
  });
  $('#adminCategory').addEventListener('change',()=>{adminNew=false;adminIndex=0;renderAdminRecords();});
  $('#adminRecord').addEventListener('change',()=>{adminNew=false;adminIndex=Number($('#adminRecord').value);renderAdminFields();});
