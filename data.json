@@ -789,6 +789,21 @@
       "count": 2,
       "rawResidents": "1. Kirael Beramin\n2. Kieran De Valier",
       "updatedAt": "2026-12-24T13:40:17.434Z"
+    },
+    {
+      "name": "บ้านเลขที่ 15 เมเปิลโร้ด",
+      "road": "maple",
+      "number": "15",
+      "owner": "Nyx De Lacroix",
+      "image": "https://cdn.imgchest.com/files/8f3c5c20b35e.png",
+      "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=501",
+      "residents": [
+        "Nyx De Lacroix",
+        "Wren Marlow"
+      ],
+      "count": 2,
+      "rawResidents": "1. Nyx De Lacroix\n2. Wren Marlow",
+      "updatedAt": "2026-12-24T13:53:49.062Z"
     }
   ],
   "lands": [
@@ -867,5 +882,15 @@
       "updatedAt": null
     }
   ],
-  "lastUpdated": "2026-12-24T13:40:17.434Z"
+  "lastUpdated": "2026-12-24T13:53:49.062Z",
+  "activityLog": [
+    {
+      "id": "0950de7b-9ff2-4d8b-b725-ead1bc81b2c1",
+      "action": "add",
+      "category": "houses",
+      "label": "บ้านเลขที่ 15 เมเปิลโร้ด",
+      "changes": "เพิ่มข้อมูลใหม่",
+      "at": "2026-12-24T13:53:49.062Z"
+    }
+  ]
 }
