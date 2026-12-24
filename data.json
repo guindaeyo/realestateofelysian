@@ -80,15 +80,16 @@
     {
       "name": "บ้านเลขที่ 1 ไพน์วูดส์โร้ด",
       "road": "pine",
-      "count": 2,
+      "count": 3,
       "owner": "Vante Theodore",
       "residents": [
+        "Vante Theodore",
         "Weller Macdemia",
         "Veromar V. Franchester"
       ],
-      "rawResidents": "1. Weller Macdemia\n2. Veromar V. Franchester",
+      "rawResidents": "1. Vante Theodore\n2. Weller Macdemia\n3. Veromar V. Franchester",
       "number": "1",
-      "updatedAt": "2026-11-04T19:32:55.716Z",
+      "updatedAt": "2026-12-24T14:18:27.129Z",
       "image": "https://i.imgur.com/2hQjlkV.png",
       "threadUrl": "https://roleplayth.com/forumdisplay.php?fid=300"
     },
@@ -906,8 +907,16 @@
       "updatedAt": "2026-12-24T14:10:58.155Z"
     }
   ],
-  "lastUpdated": "2026-12-24T14:17:40.026Z",
+  "lastUpdated": "2026-12-24T14:18:27.129Z",
   "activityLog": [
+    {
+      "id": "6ec58e63-59a1-4aae-b5df-5394152eb56e",
+      "action": "edit",
+      "category": "houses",
+      "label": "บ้านเลขที่ 1 ไพน์วูดส์โร้ด",
+      "changes": "รายชื่อผู้พักอาศัย (หนึ่งชื่อต่อบรรทัด), จำนวนผู้พักอาศัย",
+      "at": "2026-12-24T14:18:27.129Z"
+    },
     {
       "id": "14e2ccb3-b6dd-40a0-bdb9-fcfc47a4f803",
       "action": "edit",
